@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215304-C6D6-ZhangT2ThresholdIndependencePolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 3$, if two finite $T_2$-threshold $k$-uniform hypergraphs have the same independence polynomial, must they be isomorphic? An isomorphism is a bijection of their vertex sets that carries the first edge set onto the second.",
+          "title": "Zhang’s question on independence polynomials of T₂-threshold hypergraphs",
+          "value": "This asks whether counts of independent sets by size determine the isomorphism type when edges are characterized by a threshold on vertex-weight sums."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，若两个有限 $T_2$ 阈值 $k$-均匀超图具有相同的独立多项式，它们是否必然同构？同构指顶点集之间的一个双射，将第一个超图的超边集恰好映到第二个超图的超边集。",
+          "title": "Erchuan Zhang 关于 T₂ 阈值超图独立多项式唯一性的问题",
+          "value": "当超边由顶点权重之和的阈值刻画时，此问题考察各大小的独立集计数能否确定超图的同构类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erchuan Zhang"
+        ],
+        "locator": "arXiv:2303.01024v1, §5 (Conclusion), p. 18, second unnumbered question in the closing paragraph, beginning “Alternatively, a more general question is”.",
+        "path": "README.md",
+        "prior_credit": "Erchuan Zhang poses the question in §5 and acknowledges David Suter for bringing the questions addressed in the paper to his attention. Example 3 shows that two non-isomorphic 3-uniform hypergraphs with equal independence polynomials can occur when exactly one is T₂-threshold. The pinned TrureTuring formalization supplies a pair satisfying both T₂-threshold hypotheses at k = 3.",
+        "revision": "c572a79a896978af67b629eea42b307b876af7f1",
+        "sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e"
+      },
+      "state": "preparing",
+      "target_digest": "f49f599f97531085e36b0d25d881b51c37fcd6ad8c3eb12c29a575d8efcd3ce6"
+    }
+  }
 }
