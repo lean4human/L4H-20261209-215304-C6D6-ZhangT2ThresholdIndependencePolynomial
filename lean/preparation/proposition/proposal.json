@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A finite $k$-uniform hypergraph $H=(V,E)$ consists of a finite vertex set $V$ and a set $E$ of $k$-element subsets of $V$.",
+      "id": "finite_uniform",
+      "lean_fragment": "structure ZhangT2.KHypergraph (k : ℕ) (V : Type*) [Fintype V] [DecidableEq V] where\n  edges : Finset (Finset V)\n  uniform : ∀ e ∈ edges, e.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $T_2$-threshold if there exist a labeling $c\\colon V\\to\\mathbb{R}$ and a threshold $\\tau\\in\\mathbb{R}$ such that, for every $k$-element subset $S\\subseteq V$,\n$$\nS\\in E \\iff \\sum_{v\\in S}c(v)>\\tau.\n$$",
+      "id": "threshold",
+      "lean_fragment": "def ZhangT2.IsT2Threshold {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) : Prop :=\n  ∃ (c : V → ℝ) (τ : ℝ), ∀ X : Finset V, X.card = k →\n    (X ∈ H.edges ↔ τ < ∑ x ∈ X, c x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V$ is independent if it contains no hyperedge.",
+      "id": "independent",
+      "lean_fragment": "def ZhangT2.IsIndependent {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) (S : Finset V) : Prop :=\n  ∀ e ∈ H.edges, ¬ e ⊆ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence polynomial is\n$$\nI(H;x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ independent in }H}}x^{|S|}.\n$$",
+      "id": "polynomial",
+      "lean_fragment": "noncomputable def ZhangT2.indepPoly {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) : Polynomial ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Finset V)).filter\n    (fun S => ZhangT2.IsIndependent H S), Polynomial.X ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isomorphism is a bijection of their vertex sets that carries the first edge set onto the second.",
+      "id": "isomorphism",
+      "lean_fragment": "def ZhangT2.Isomorphic {k : ℕ} {V W : Type*}\n    [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n    (H : ZhangT2.KHypergraph k V) (K : ZhangT2.KHypergraph k W) : Prop :=\n  ∃ σ : V ≃ W, ∀ e : Finset V, e ∈ H.edges ↔ e.map σ.toEmbedding ∈ K.edges",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 3$, if two finite $T_2$-threshold $k$-uniform hypergraphs have the same independence polynomial, must they be isomorphic?",
+      "id": "closing_question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 3 ≤ k →\n    ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n      (H : ZhangT2.KHypergraph k V) (K : ZhangT2.KHypergraph k W),\n      ZhangT2.IsT2Threshold H →\n      ZhangT2.IsT2Threshold K →\n      ZhangT2.indepPoly H = ZhangT2.indepPoly K →\n      ZhangT2.Isomorphic H K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c572a79a896978af67b629eea42b307b876af7f1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the affirmative answer for every uniformity of at least three. It compares two finite hypergraphs of that uniformity which each satisfy the second threshold condition and have equal independence polynomials.",
+      "credit": "Erchuan Zhang published the question in the conclusion of his March 2023 preprint and thanked David Suter for drawing the paper’s questions to his attention. Zhang cites Martin Golumbic for the threshold framework. Trureturing later formalized the counterexample to the general question.",
+      "motivation": "An independence polynomial counts independent vertex sets by size. Zhang asks whether these counts identify every finite uniform hypergraph within the second threshold class up to isomorphism.",
+      "statement": "For every integer $k\\ge 3$, if two finite $T_2$-threshold $k$-uniform hypergraphs have the same independence polynomial, must they be isomorphic? An isomorphism is a bijection of their vertex sets that carries the first edge set onto the second.",
+      "title": "Zhang’s question on independence polynomials of T₂-threshold hypergraphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述原问的肯定方向。对每个至少为三的均匀度，若两个该均匀度的有限超图各自满足第二类阈值条件且独立多项式相同，则它们同构。",
+      "credit": "Erchuan Zhang 于二〇二三年三月在预印本结语中发表该问题，并感谢 David Suter 提醒他关注文中讨论的问题。论文阈值框架引自 Martin Golumbic。Trureturing 随后形式化了这个一般问题的反例。",
+      "motivation": "独立多项式按大小统计不含任何超边的顶点集。张询问，这些计数能否在第二类阈值有限均匀超图中确定同构类型。",
+      "statement": "对每个整数 $k\\ge 3$，若两个有限 $T_2$ 阈值 $k$-均匀超图具有相同的独立多项式，它们是否必然同构？同构指顶点集之间的一个双射，将第一个超图的超边集恰好映到第二个超图的超边集。",
+      "title": "Erchuan Zhang 关于 T₂ 阈值超图独立多项式唯一性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215304-C6D6-ZhangT2ThresholdIndependencePolynomial",
+  "review_scope": {
+    "boundary_cases": "A subset whose weight sum equals the threshold is outside the edge set. A vertex set smaller than the uniformity has no possible edge. The empty subset contributes one and isolated vertices are included in the carrier.",
+    "correspondence": {
+      "conclusion": "A vertex bijection sends the first edge set onto the second. Membership in the first edge set is equivalent to membership of the mapped subset in the second.",
+      "correspondence": "The uniformity field, subset cardinality guard, finite polynomial sum and edge membership equivalence implement the definitions used in the paper’s affirmative question.",
+      "definitions": "The Lean file uses uniform sets of edges, defines independence by the absence of a contained edge, forms the independence polynomial by counting subsets according to size, and uses the strict threshold test on subsets of the specified cardinality.",
+      "hypotheses": "Both vertex sets are finite. The hypergraphs have one common uniformity of at least three, each satisfies its own threshold test, and their full independence polynomials are equal.",
+      "reviewer": "site-review-DfZR6h_e5WqPhnVTxI3oTamzl3U8YRhUhvjM5juSmNg",
+      "scope": "This is Zhang’s general question about the second threshold class. The preceding question fixes an antiregular member of the comparison and is independently posed before Example Three as well.",
+      "source_statement": "The second unnumbered question in the concluding paragraph of Section Five on page eighteen asks whether two uniform hypergraphs in the second threshold class with equal independence polynomials are isomorphic."
+    },
+    "dependencies": "The registered target needs Mathlib and its own definitions. The separate disproof supplies the two threshold certificates, polynomial equality and non-isomorphism from the pinned Trureturing declaration’s witnesses.",
+    "domains": "Natural numbers subject to the bound represent the source uniformities. The two finite vertex types may differ. Vertex labels and thresholds are real, and integer coefficients represent the independent-set counts exactly.",
+    "nonvacuity": "Two copies of the same edgeless hypergraph satisfy the hypotheses. The archived five-vertex pair also satisfies both threshold assumptions and polynomial equality at uniformity three.",
+    "preparer": "site-publication-c572a79a896978af67b629eea42b307b876af7f1",
+    "reviewer": "site-review-DfZR6h_e5WqPhnVTxI3oTamzl3U8YRhUhvjM5juSmNg",
+    "source_sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e",
+    "target_digest": "f49f599f97531085e36b0d25d881b51c37fcd6ad8c3eb12c29a575d8efcd3ce6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erchuan Zhang"
+    ],
+    "locator": "arXiv:2303.01024v1, §5 (Conclusion), p. 18, second unnumbered question in the closing paragraph, beginning “Alternatively, a more general question is”.",
+    "path": "README.md",
+    "prior_credit": "Erchuan Zhang poses the question in §5 and acknowledges David Suter for bringing the questions addressed in the paper to his attention. Example 3 shows that two non-isomorphic 3-uniform hypergraphs with equal independence polynomials can occur when exactly one is T₂-threshold. The pinned TrureTuring formalization supplies a pair satisfying both T₂-threshold hypotheses at k = 3.",
+    "revision": "c572a79a896978af67b629eea42b307b876af7f1",
+    "sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e"
+  },
+  "source_digest": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e",
+  "sources": {
+    "README.md": {
+      "sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A finite k-uniform hypergraph, with one edge for each member of its edge set. -/\nstructure ZhangT2.KHypergraph (k : ℕ) (V : Type*) [Fintype V] [DecidableEq V] where\n  edges : Finset (Finset V)\n  uniform : ∀ e ∈ edges, e.card = k\n\ndef ZhangT2.IsIndependent {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) (S : Finset V) : Prop :=\n  ∀ e ∈ H.edges, ¬ e ⊆ S\n\n/-- Zhang, arXiv:2303.01024v1, Equation (8). -/\nnoncomputable def ZhangT2.indepPoly {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) : Polynomial ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Finset V)).filter\n    (fun S => ZhangT2.IsIndependent H S), Polynomial.X ^ S.card\n\n/-- Definition 4.1(T2), tested on each vertex subset of cardinality k. -/\ndef ZhangT2.IsT2Threshold {k : ℕ} {V : Type*} [Fintype V] [DecidableEq V]\n    (H : ZhangT2.KHypergraph k V) : Prop :=\n  ∃ (c : V → ℝ) (τ : ℝ), ∀ X : Finset V, X.card = k →\n    (X ∈ H.edges ↔ τ < ∑ x ∈ X, c x)\n\ndef ZhangT2.Isomorphic {k : ℕ} {V W : Type*}\n    [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n    (H : ZhangT2.KHypergraph k V) (K : ZhangT2.KHypergraph k W) : Prop :=\n  ∃ σ : V ≃ W, ∀ e : Finset V, e ∈ H.edges ↔ e.map σ.toEmbedding ∈ K.edges\n\n/-- Zhang, arXiv:2303.01024v1, the second question in §5, with k ≥ 3 as in §1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 3 ≤ k →\n    ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n      (H : ZhangT2.KHypergraph k V) (K : ZhangT2.KHypergraph k W),\n      ZhangT2.IsT2Threshold H →\n      ZhangT2.IsT2Threshold K →\n      ZhangT2.indepPoly H = ZhangT2.indepPoly K →\n      ZhangT2.Isomorphic H K\n",
+    "state": "preparing",
+    "target_digest": "f49f599f97531085e36b0d25d881b51c37fcd6ad8c3eb12c29a575d8efcd3ce6"
+  },
+  "target_id": "proposition"
+}

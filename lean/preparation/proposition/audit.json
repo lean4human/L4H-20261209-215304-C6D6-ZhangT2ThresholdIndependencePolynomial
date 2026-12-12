@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The outer lower bound rules out empty edges. Isolated vertices belong to the given carrier even when no edge meets them.",
+      "clause": "finite_uniform",
+      "conclusion": "Every edge has exactly the prescribed size, so the represented inputs are the finite uniform hypergraphs used by Zhang.",
+      "definitions": "A finite vertex type supplies the vertex set, and a finite set of finite vertex subsets supplies a set of edges with no repeated members.",
+      "dependencies": "Mathlib supplies the finite enumeration, finite set membership and cardinality used in the structure.",
+      "hypotheses": "Both carriers have finite enumerations and decidable equality, which any finite vertex set admits.",
+      "nonvacuity": "The empty edge set meets the uniformity condition on any finite carrier. The fixed counterexample uses two nonempty edge sets.",
+      "quantifiers": "One uniformity parameter is shared by the two hypergraphs. Every member of either edge set is checked against that parameter.",
+      "scope_and_credit": "Section One on page two defines the uniform hypergraph and sets the standing lower bound on uniformity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold excludes a candidate edge. If no subset has that size, the guarded comparison is vacuous for that input.",
+      "clause": "threshold",
+      "conclusion": "Among subsets of that cardinality, being an edge and having weight sum strictly above the threshold are equivalent.",
+      "definitions": "The sum is over the chosen subset, uses the real vertex weights, and must strictly exceed the threshold for an edge.",
+      "dependencies": "The definition uses real strict order and finite sums of labels over the vertex subsets in the hypergraph structure.",
+      "hypotheses": "The cardinality premise restricts the comparison to candidate edges of the shared uniformity.",
+      "nonvacuity": "An edgeless input meets the test with all weights and the threshold zero. Both five-vertex witnesses have separate threshold certificates.",
+      "quantifiers": "For each input there exist individual weights and a threshold, and the equivalence is required for every subset of that input of the designated size.",
+      "scope_and_credit": "The second property in Definition Four point One on page twelve recalls Golumbic’s threshold framework.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every subset smaller than the uniformity is independent. In particular the empty subset is independent in the target range.",
+      "clause": "independent",
+      "conclusion": "A vertex subset is independent exactly when each edge fails to be contained in it.",
+      "definitions": "Independence means that no complete edge is a subset of the chosen vertex set.",
+      "dependencies": "The predicate uses the finite edge set and the finite set subset relation supplied by Mathlib.",
+      "hypotheses": "The candidate subset and the hyperedges use the same vertex carrier and finite subset containment.",
+      "nonvacuity": "The empty subset is an independent set in both witnesses and in every hypergraph in the question.",
+      "quantifiers": "For a given vertex subset, the condition applies to each edge in the entire edge set of the input.",
+      "scope_and_credit": "Section One on page three defines independent vertex subsets immediately before Equation Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty independent subset contributes the constant one. No monomial can have degree greater than the number of vertices.",
+      "clause": "polynomial",
+      "conclusion": "The resulting integer polynomial is Equation Eight, with coefficient equality encoding equality of the independent-set counts at every size.",
+      "definitions": "A subset contributes the indeterminate raised to its cardinality, so its contribution is one to the corresponding integer coefficient.",
+      "dependencies": "The definition uses the finite enumeration of subsets, classical decidability for filtering and Mathlib polynomial operations.",
+      "hypotheses": "Finiteness makes the collection of all subsets finite, and the independence filter selects the terms specified by the paper.",
+      "nonvacuity": "The recorded five-vertex pair has certificates giving equality of the complete independence polynomials.",
+      "quantifiers": "The sum ranges over every finite vertex subset retained by the independence filter, once for each subset.",
+      "scope_and_credit": "Equation Eight on page three defines the independence polynomial by the same sum and cites Trinks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For edgeless inputs any vertex bijection satisfies the membership test. The existence of the vertex bijection still has to be established.",
+      "clause": "isomorphism",
+      "conclusion": "Preservation and reflection of membership express that the bijection sends the first edge set onto the second.",
+      "definitions": "Transport of finite subsets uses the embedding induced by the bijection. Its inverse gives the image description of the second edge set.",
+      "dependencies": "Mathlib provides vertex equivalence and the induced map on finite subsets.",
+      "hypotheses": "The bijection ranges over the full vertex sets, including vertices absent from every edge.",
+      "nonvacuity": "On two copies of the same hypergraph, the identity on the carrier induces the required transport.",
+      "quantifiers": "The conclusion requires one bijection of vertex sets, with the membership equivalence checked for every subset of the first vertex set.",
+      "scope_and_credit": "This spells out the usual meaning of isomorphic in Zhang’s second unnumbered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted uniformity is three. A vertex set of size below the chosen uniformity can represent an edgeless hypergraph.",
+      "clause": "closing_question",
+      "conclusion": "The registered proposition is the affirmative direction of the open question, with polynomial equality implying isomorphism.",
+      "definitions": "Separate second threshold tests and equality of the full independence polynomials are used as premises. Vertex equivalence with edge transport is the conclusion.",
+      "dependencies": "The statement uses the local Mathlib definitions. The separate disproof consumes the threshold, equality and non-isomorphism certificates for the fixed pair.",
+      "hypotheses": "The inputs are finite, share the same allowed uniformity, and each satisfies the second threshold condition before polynomial equality is used.",
+      "nonvacuity": "The archived five-vertex pair meets the premises at uniformity three, the first uniformity the paper allows.",
+      "quantifiers": "For every natural uniformity of at least three, the statement ranges over every pair of finite vertex carriers and every pair of hypergraphs of that uniformity.",
+      "scope_and_credit": "Erchuan Zhang published the general question in the conclusion. The antiregular question has a separate original passage and permanent record. Trureturing formalized the general disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69d6f62a82e3348dab125ce6056b61aace30943984ef612266613912ac29436e",
+  "repository": "lean4human/L4H-20261209-215304-C6D6-ZhangT2ThresholdIndependencePolynomial",
+  "reviewer_operation": "site-review-DfZR6h_e5WqPhnVTxI3oTamzl3U8YRhUhvjM5juSmNg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second question in Section Five states the two threshold premises, equality of the two independence polynomials and the isomorphism conclusion. Section One gives the common lower bound and the uniform hypergraph and independence definitions. Definition Four point One gives the strict test of all subsets of the designated cardinality. Equation Eight gives the independent-subset sum. Together these clauses cover the affirmative proposition for the full class asked about on page eighteen. The separately posed antiregular question is covered by its own record.",
+  "source_digest": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e",
+  "target_id": "proposition"
+}
