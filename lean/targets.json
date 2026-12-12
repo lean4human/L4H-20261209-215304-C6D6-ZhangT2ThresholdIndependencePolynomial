@@ -24,6 +24,30 @@
           "value": "当超边由顶点权重之和的阈值刻画时，此问题考察各大小的独立集计数能否确定超图的同构类型。"
         }
       },
+      "review": {
+        "boundary_cases": "A subset whose weight sum equals the threshold is outside the edge set. A vertex set smaller than the uniformity has no possible edge. The empty subset contributes one and isolated vertices are included in the carrier.",
+        "correspondence": {
+          "conclusion": "A vertex bijection sends the first edge set onto the second. Membership in the first edge set is equivalent to membership of the mapped subset in the second.",
+          "correspondence": "The uniformity field, subset cardinality guard, finite polynomial sum and edge membership equivalence implement the definitions used in the paper’s affirmative question.",
+          "definitions": "The Lean file uses uniform sets of edges, defines independence by the absence of a contained edge, forms the independence polynomial by counting subsets according to size, and uses the strict threshold test on subsets of the specified cardinality.",
+          "hypotheses": "Both vertex sets are finite. The hypergraphs have one common uniformity of at least three, each satisfies its own threshold test, and their full independence polynomials are equal.",
+          "reviewer": "site-review-DfZR6h_e5WqPhnVTxI3oTamzl3U8YRhUhvjM5juSmNg",
+          "scope": "This is Zhang’s general question about the second threshold class. The preceding question fixes an antiregular member of the comparison and is independently posed before Example Three as well.",
+          "source_statement": "The second unnumbered question in the concluding paragraph of Section Five on page eighteen asks whether two uniform hypergraphs in the second threshold class with equal independence polynomials are isomorphic."
+        },
+        "dependencies": "The registered target needs Mathlib and its own definitions. The separate disproof supplies the two threshold certificates, polynomial equality and non-isomorphism from the pinned Trureturing declaration’s witnesses.",
+        "domains": "Natural numbers subject to the bound represent the source uniformities. The two finite vertex types may differ. Vertex labels and thresholds are real, and integer coefficients represent the independent-set counts exactly.",
+        "evidence": {
+          "audit_sha256": "817909942ad5fb31f076425aa04d9b06958386d0a964b128c8ce470d39e1182c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69d6f62a82e3348dab125ce6056b61aace30943984ef612266613912ac29436e"
+        },
+        "nonvacuity": "Two copies of the same edgeless hypergraph satisfy the hypotheses. The archived five-vertex pair also satisfies both threshold assumptions and polynomial equality at uniformity three.",
+        "preparer": "site-publication-c572a79a896978af67b629eea42b307b876af7f1",
+        "reviewer": "site-review-DfZR6h_e5WqPhnVTxI3oTamzl3U8YRhUhvjM5juSmNg",
+        "source_sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e",
+        "target_digest": "f49f599f97531085e36b0d25d881b51c37fcd6ad8c3eb12c29a575d8efcd3ce6"
+      },
       "source": {
         "authors": [
           "Erchuan Zhang"
@@ -34,7 +58,7 @@
         "revision": "c572a79a896978af67b629eea42b307b876af7f1",
         "sha256": "be1fd5f6d0c282535ebc41e6dd3ad34fba5d7425bc43bd764f0622b964b5009e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f49f599f97531085e36b0d25d881b51c37fcd6ad8c3eb12c29a575d8efcd3ce6"
     }
   }
